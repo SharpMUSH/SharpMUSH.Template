@@ -1,0 +1,39 @@
+format: 1.1
+package: example-app
+version: 0.1.0
+kind: application
+authors: [Your Name]
+description: "An example SharpMUSH extension. Replace this with your own. (portal registration)."
+license: MIT
+homepage: https://github.com/your-github-user/example
+keywords: [portal, application, form]
+requires_server: ">=0.1"
+
+# An application package owns NO objects. It depends on the softcode package
+# that provides its HTTP-handler routes (the schema + submit handlers, in
+# ../routes) and registers the portal entry point that renders them.
+depends:
+  - package: example-routes
+    version: ">=0.1 <1.0"
+    source:
+      repo: https://github.com/your-github-user/example
+      path: routes/
+
+# The installing admin chooses who may open the application. A {{?configure}}
+# ref in an application field is prompted at review and substituted at apply.
+configure:
+  access:
+    label: "Minimum portal role that may open the application"
+    type: string
+    default: player
+
+application:
+  slug: example
+  display_name: example Application
+  icon: assignment_ind
+  type: page
+  schema_url: http/example/schema
+  submit_route: http/example
+  minimum_role: "{{?access}}"
+  nav_placement: main
+  order: 50

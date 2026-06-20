@@ -1,0 +1,11 @@
+name: example
+description: A SharpMUSH Dynamic Application — softcode routes plus a portal registration.
+packages:
+  - path: routes/
+    package: example-routes
+    version: 0.1.0
+    description: HTTP-handler schema + submit routes (requires http-handler)
+  - path: app/
+    package: example-app
+    version: 0.1.0
+    description: Application package — registers the portal page (requires example-routes)
